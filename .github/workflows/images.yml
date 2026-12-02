@@ -1,0 +1,22 @@
+name: Fabriquer les images
+on:
+  workflow_dispatch:
+  push:
+    paths: ["rendu/**"]
+permissions:
+  contents: write
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - run: cd rendu && npm install --no-save @fontsource/fraunces@5.3.0 @fontsource/nunito@5.3.0
+      - run: cd rendu && python rendu.py
+      - run: |
+          git config user.name "nordilune-bot"
+          git config user.email "contact@nordilune.com"
+          git add images
+          git diff --cached --quiet || (git commit -m "Images des posts mises à jour" && git push)
