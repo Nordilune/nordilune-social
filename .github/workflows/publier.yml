@@ -1,0 +1,21 @@
+name: Publication Instagram du jour
+on:
+  schedule:
+    - cron: "30 6 * * *"   # 7 h 30 heure de Paris (UTC+1 en hiver)
+  workflow_dispatch:       # bouton « Run workflow » pour publier à la main
+    inputs:
+      date:
+        description: "Jour à publier (AAAA-MM-JJ), vide = aujourd'hui"
+        required: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python publier.py ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main
