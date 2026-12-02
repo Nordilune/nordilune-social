@@ -2,7 +2,7 @@
 
 Variables d'environnement (secrets GitHub) :
   IG_TOKEN    jeton d'accès Instagram (longue durée, 60 jours)
-  IG_USER_ID  identifiant du compte @nordilune
+  IG_USER_ID  identifiant du compte @nordilune (facultatif : « me » par défaut)
   BASE_URL    adresse publique du dossier, ex. https://raw.githubusercontent.com/<compte>/nordilune-social/main/
 Options :
   --date AAAA-MM-JJ   publier un autre jour que aujourd'hui (rattrapage)
@@ -33,7 +33,7 @@ def attendre_pret(conteneur):
     sys.exit("Instagram n'a pas fini de traiter l'image à temps")
 
 def publier(image_url, legende=None, story=False):
-    uid = os.environ["IG_USER_ID"]
+    uid = os.environ.get("IG_USER_ID") or "me"
     p = {"image_url": image_url}
     if story: p["media_type"] = "STORIES"
     else: p["caption"] = legende
