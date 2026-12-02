@@ -11,7 +11,7 @@ Options :
 import argparse, datetime, json, os, sys, time, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
-API = "https://graph.instagram.com/v21.0"
+API = "https://graph.instagram.com/v25.0"
 
 def appel(chemin, **params):
     params["access_token"] = os.environ["IG_TOKEN"]
